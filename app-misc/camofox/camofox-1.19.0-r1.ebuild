@@ -14,6 +14,13 @@
 # joewis/localrepo, so SRC_URI resolves to a real, hashable artifact. It ships
 # only linux-x64 (glibc) artefacts: upstream's optional deps pull CUDA/Vulkan/
 # other-arch/other-OS variants that are dead weight on an amd64 CPU host.
+#
+# -r1: the bundle pins playwright-core at 1.58.0. camofox declares ^1.58.0, and
+# a floating resolve installed 1.65.1, which sends a `legacyInterceptor` download
+# option that the Camoufox binary's Juggler protocol does not implement. The
+# daemon still starts and reports healthy; every tab creation then fails with
+# "Browser.setDownloadOptions" and the browser is unusable. Pinning the floor of
+# upstream's range is what actually matches the browser build.
 
 EAPI=8
 
@@ -21,7 +28,7 @@ inherit systemd
 
 DESCRIPTION="Anti-detection browser server (Camoufox) with an HTTP control API"
 HOMEPAGE="https://github.com/jo-inc/camofox-browser"
-SRC_URI="https://github.com/joewis/localrepo/releases/download/v${PV}/${PN}-${PV}.tar.xz"
+SRC_URI="https://github.com/joewis/localrepo/releases/download/v${PV}/camofox-${PV}-r1.tar.xz"
 S="${WORKDIR}"
 
 LICENSE="MIT"
